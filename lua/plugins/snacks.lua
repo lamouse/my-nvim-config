@@ -41,7 +41,7 @@
 		},
 		keys = {
 			-- 绑定快捷键，按下时才真正加载终端实例
-			{ "<C-p>", function() Snacks.picker.smart() end, desc = "查找文件" },
+			{ "<C-p>", function() Snacks.picker.files({ cwd = vim.fn.getcwd() }) end, desc = "查找文件" },
 			{ "<C-f>", function() Snacks.picker.buffers() end, desc = "查找缓冲区 (Buffers)" },
 			{ "<S-f>", function() Snacks.picker.grep() end, desc = "全局搜索内容 (Grep)" },
 			{ "<C-r>", function() Snacks.picker.recent() end, desc = "查找最近打开的文件 (Recent)" },
