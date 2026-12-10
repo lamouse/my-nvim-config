@@ -7,11 +7,12 @@ return {
 		"glepnir/lspsaga.nvim",
 		 "folke/trouble.nvim",
 		 "j-hui/fidget.nvim",
-		"saghen/blink.cmp", 
+		"saghen/blink.cmp",
 	},
     config = function()
 	  -- local capabilities = vim.lsp.protocol.make_client_capabilities()
 	  local capabilities = require("blink.cmp").get_lsp_capabilities()
+      vim.lsp.config("*", {capabilities = capabilities})
 	  local on_attach = function(client, bufnr)
       --  local opts = { noremap = true, silent = true, buffer = bufnr }
 
@@ -38,7 +39,6 @@ return {
         },
          filetypes = { "c", "cpp", "objc", "objcpp", "cc" },
          root_markers = { ".clangd", "compile_commands.json", "CMakeLists.txt", ".git" },
-         capabilities = capabilities,
 		on_attach = on_attach,
       }
       vim.lsp.enable("clangd")
@@ -50,18 +50,16 @@ return {
         init_options = {
           buildDirectory = "build",
         },
-        capabilities = capabilities,
         on_attach = on_attach,
       }
       vim.lsp.enable("cmake")
 	 vim.lsp.config["pyright"] = {
         cmd = { "pyright-langserver", "--stdio" },
         root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
-        capabilities = capabilities,
         on_attach = on_attach,
         -- settings = {
         --   python = {
-        --     pythonPath = "/home/zzf/miniconda3/envs/dl-env/bin/python",
+        --     pythonPath = "/bin/python",
         --     analysis = {
         --       typeCheckingMode = "basic",
         --       autoSearchPaths = true,
@@ -77,7 +75,6 @@ return {
         cmd = { "lua-language-server" },
         filetypes = { "lua" },
         root_markers = { ".git", "lua" },
-        capabilities = capabilities,
         on_attach = on_attach,
         settings = {
           Lua = {
@@ -100,7 +97,6 @@ return {
         cmd = { "bash-language-server", "start" },
         filetypes = { "sh", "bash", "make", "zsh" },
         root_markers = { ".git", ".bashrc", ".zshrc", "Makefile", "Dockerfile" },
-        capabilities = capabilities,
         on_attach = on_attach,
       }
     vim.lsp.enable("bashls")
