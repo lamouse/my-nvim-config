@@ -7,13 +7,13 @@ return {
 		"glepnir/lspsaga.nvim",
 		 "folke/trouble.nvim",
 		 "j-hui/fidget.nvim",
-		"saghen/blink.cmp" 
+		"saghen/blink.cmp", 
 	},
     config = function()
 	  -- local capabilities = vim.lsp.protocol.make_client_capabilities()
 	  local capabilities = require("blink.cmp").get_lsp_capabilities()
 	  local on_attach = function(client, bufnr)
-        local opts = { noremap = true, silent = true, buffer = bufnr }
+      --  local opts = { noremap = true, silent = true, buffer = bufnr }
 
         vim.notify("LSP attached: " .. client.name, vim.log.levels.INFO)
 
@@ -42,7 +42,6 @@ return {
 		on_attach = on_attach,
       }
       vim.lsp.enable("clangd")
-      
       -- =================== CMake ===================
       vim.lsp.config["cmake"] = {
         cmd = { "cmake-language-server" },
@@ -55,7 +54,6 @@ return {
         on_attach = on_attach,
       }
       vim.lsp.enable("cmake")
-	
 	 vim.lsp.config["pyright"] = {
         cmd = { "pyright-langserver", "--stdio" },
         root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
@@ -75,7 +73,6 @@ return {
         -- },
       }
       vim.lsp.enable("pyright")
-      
       vim.lsp.config["lua_ls"] = {
         cmd = { "lua-language-server" },
         filetypes = { "lua" },
@@ -99,7 +96,6 @@ return {
         },
       }
     vim.lsp.enable("lua_ls")
-	
 	vim.lsp.config["bashls"] = {
         cmd = { "bash-language-server", "start" },
         filetypes = { "sh", "bash", "make", "zsh" },
@@ -108,13 +104,11 @@ return {
         on_attach = on_attach,
       }
     vim.lsp.enable("bashls")
-    
     require("lspsaga").setup({
         ui = { border = "rounded" },
         symbol_in_winbar = { enable = true },
         lightbulb = { enable = false, virtual_text = false },
     })
-    
      -- =================== trouble ===================
       require("trouble").setup({
         win = { position = "bottom", height = 0.3 },
@@ -134,7 +128,6 @@ return {
         },
         use_diagnostic_signs = true,
       })
-    
     end,
   }
 }
