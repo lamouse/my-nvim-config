@@ -47,5 +47,7 @@
 			{ "<C-r>", function() Snacks.picker.recent() end, desc = "查找最近打开的文件 (Recent)" },
 			{ "<leader>fT", function() Snacks.terminal(nil, { cwd = vim.fn.getcwd() }) end, desc = "终端 (项目根目录)" },
 			{ "<C-t>", function() Snacks.terminal() end, desc = "终端 (当前目录)" },
+            {"<leader>cc", function() Snacks.picker.commands() end, desc = "命令查找"},
+            {"<leader>hh", function () Snacks.picker.help() end, desc = "帮助"},
 		  },
 	}

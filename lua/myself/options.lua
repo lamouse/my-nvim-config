@@ -64,3 +64,12 @@ local autoCommands = {
 }
 
 M.nvim_create_augroups(autoCommands)
+
+-- 加载原生 nvim.undotree（0.12 内置）
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = function()
+    vim.cmd.packadd("nvim.undotree")
+  end,
+})
+
