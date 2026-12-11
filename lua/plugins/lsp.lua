@@ -37,7 +37,7 @@ return {
 			"--log=error",
 			"--enable-config",
         },
-         filetypes = { "c", "cpp", "objc", "objcpp", "cc" },
+         filetypes = { "c", "cpp", "objc", "objcpp" },
          root_markers = { ".clangd", "compile_commands.json", "CMakeLists.txt", ".git" },
 		on_attach = on_attach,
       }

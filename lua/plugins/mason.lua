@@ -1,37 +1,61 @@
-return{
-  { 
-    "williamboman/mason.nvim",
-     opts = {
+return {
+  {
+    "mason-org/mason.nvim",
+    opts = {
       ui = {
         icons = {
           package_installed = "✓",
           package_pending = "➜",
-          package_uninstalled = "✗"
-        }
-      }
+          package_uninstalled = "✗",
+        },
+      },
     },
-    config = function()
-		require("mason").setup()
-	end
   },
 
-  -- 3. Mason 与 LSP 的桥接器 (使用新版语法)
-  { 
+  {
     "mason-org/mason-lspconfig.nvim",
-    dependencies = { 
+    dependencies = {
       "neovim/nvim-lspconfig",
-      "williamboman/mason.nvim"
+      "mason-org/mason.nvim",
     },
     opts = {
-      -- 使用新版的 automatic_enable 替代旧版的 setup_handlers
-      automatic_enable = true, 
+      ensure_installed = { "clangd" },
+      automatic_enable = true,
     },
   },
 
-  -- 4. clangd 扩展功能
-  { 
+  {
     "p00f/clangd_extensions.nvim",
     dependencies = { "neovim/nvim-lspconfig" },
-    opts = {},
+    opts = {
+      ast = {
+        role_icons = {
+          type = "🄣",
+          declaration = "🄓",
+          expression = "🄔",
+          statement = ";",
+          specifier = "🄢",
+          ["template argument"] = "🆃",
+        },
+        kind_icons = {
+          Compound = "🄲",
+          Recovery = "🅁",
+          TranslationUnit = "🅄",
+          PackExpansion = "🄿",
+          TemplateTypeParm = "🅃",
+          TemplateTemplateParm = "🅃",
+          TemplateParamObject = "🅃",
+        },
+        highlights = {
+          detail = "Comment",
+        },
+      },
+      memory_usage = {
+        border = "none",
+      },
+      symbol_info = {
+        border = "none",
+      },
+    },
   },
 }
