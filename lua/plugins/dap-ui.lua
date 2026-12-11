@@ -10,21 +10,18 @@ return {
 
     dapui.setup()
 
-    -- 调试开始时自动打开 UI
-	dap.listeners.before.attach.dapui_config = function()
+    dap.listeners.before.attach.dapui_config = function()
 	  dapui.open()
 	end
 	dap.listeners.before.launch.dapui_config = function()
 	  dapui.open()
 	end
-
-	local function close_dap_ui()
+	dap.listeners.before.event_terminated.dapui_config = function()
 	  dapui.close()
-	  dap.repl.close()
 	end
-
-	dap.listeners.before.event_terminated["dapui_config"] = close_dap_ui
-	dap.listeners.before.event_exited["dapui_config"] = close_dap_ui
+	dap.listeners.before.event_exited.dapui_config = function()
+	  dapui.close()
+	end
 	
     vim.keymap.set('n', '<F5>', function() require('dap').continue() end)
     vim.keymap.set('n', '<F10>', function() require('dap').step_over() end)
