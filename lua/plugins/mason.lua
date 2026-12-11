@@ -58,4 +58,19 @@ return {
       },
     },
   },
+  {
+	"jay-babu/mason-nvim-dap.nvim",
+	  dependencies = {
+		"mfussenegger/nvim-dap",
+		"mason-org/mason.nvim",
+	  },
+	  opts = {
+		ensure_installed = {
+		  "python",   -- Python / debugpy
+		  "codelldb", -- C++ 和 Rust
+		  "coreclr",  -- C# / netcoredbg
+		},
+		handlers = {},
+	  },
+	},
 }
