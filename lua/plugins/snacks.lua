@@ -20,7 +20,7 @@
 		statuscolumn = { enabled = true },
 		words = { enabled = true },
 		image = {
-		  enabled = false,
+		  enabled = true,
 		  -- 只保留你需要的格式，去掉 pdf 等不需要的格式
 		  formats = { "png", "jpg", "jpeg", "gif", "webp" },
 		  
