@@ -26,27 +26,6 @@ return {
 	dap.listeners.before.event_terminated["dapui_config"] = close_dap_ui
 	dap.listeners.before.event_exited["dapui_config"] = close_dap_ui
 	
-	dap.configurations.rust = {
-	{
-		name = "Debug with Clean Terminal",
-		type = "codelldb",
-		request = "launch",
-		program = function()
-		  return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/target/debug/', 'file')
-		end,
-		cwd = '${workspaceFolder}',
-		stopOnEntry = false,
-		-- 添加终端清理指令
-		preTerminateCommands = {
-		  "settings set target.disable-stdio false",
-		  "process kill"
-		},
-		exitCommands = {
-		  "platform shell reset"
-		}
-	  }
-	}
-
     vim.keymap.set('n', '<F5>', function() require('dap').continue() end)
     vim.keymap.set('n', '<F10>', function() require('dap').step_over() end)
     vim.keymap.set('n', '<F11>', function() require('dap').step_into() end)
