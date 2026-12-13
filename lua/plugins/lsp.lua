@@ -1,4 +1,13 @@
 return {
+
+{
+  'saghen/blink.cmp',
+	  -- optional: provides snippets for the snippet source
+	  dependencies = { 'rafamadriz/friendly-snippets' },
+	  -- use a release tag to download pre-built binaries
+	  version = '1.*',
+	},
+
   -- 1. LSP 配置引擎 (提供各语言的默认配置数据)
   {
     "neovim/nvim-lspconfig",
@@ -7,7 +16,6 @@ return {
 		"glepnir/lspsaga.nvim",
 		 "folke/trouble.nvim",
 		 "j-hui/fidget.nvim",
-		"saghen/blink.cmp",
 	},
     config = function()
 	  -- local capabilities = vim.lsp.protocol.make_client_capabilities()
